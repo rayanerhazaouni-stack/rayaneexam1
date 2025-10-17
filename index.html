@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rayane exame</title>
+    <style>
+        /* تصميم عام */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            perspective: 1000px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: rotateX(10deg) rotateY(10deg) scale(0.9);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .container:hover {
+            transform: rotateX(0deg) rotateY(0deg) scale(1.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        h1, h2 {
+            color: #00796b;
+            text-align: center;
+        }
+
+        .card {
+            background-color: #b2ebf2;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transform: perspective(500px) rotateX(5deg);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: perspective(500px) rotateX(0deg) scale(1.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #00796b;
+            color: white;
+        }
+
+        .question {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #00796b;
+            border-radius: 5px;
+        }
+
+        .score {
+            color: #f44336;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+    <script>
+        let totalScore = 0;  // متغير لحساب الدرجة الإجمالية
+        const totalQuestions = 5;  // عدد الأسئلة (يمكن تغييره)
+
+        function checkAnswer(questionId) {
+            var userAnswer = document.getElementById('answer' + questionId).value;
+            var correctAnswer = document.getElementById('correct' + questionId).innerText;
+            if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                alert("صحيح! لقد حصلت على 10 نقاط.");
+                totalScore += 10;  // إضافة 10 نقاط
+            } else {
+                alert("خطأ! لقد حصلت على 0 نقاط. الإجابة الصحيحة هي: " + correctAnswer);
+                totalScore += 0;  // لا نقاط
+            }
+            // تحقق إذا انتهى الجميع
+            if (questionId == totalQuestions) {
+                document.getElementById('finalScore').innerText = "درجتك الإجمالية: " + totalScore + " من " + (totalQuestions * 10);
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>rayane exame</h1>
+        <p>مرحبا! أجب على الأسئلة، وستحصل على تقييم من 10 لكل سؤال. في النهاية، سترى درجتك الإجمالية.</p>
+        
+        <h2>جدول تصريف فعل "machen" كمثال</h2>
+        <table>
+            <tr>
+                <th>الضمير</th>
+                <th>المضارع</th>
+                <th>الماضي البسيط</th>
+                <th>المستقبل</th>
+            </tr>
+            <tr>
+                <td>ich</td>
+                <td>mache</td>
+                <td>machte</td>
+                <td>werde machen</td>
+            </tr>
+            <!-- أضف المزيد إذا أردت -->
+        </table>
+        
+        <h2>أسئلة تفاعلية مع تقييم</h2>
+        <div class="card">
+            <p class="question">1. ما هو تصريف "machen" لـ "ich" في المضارع؟</p>
+            <input type="text" id="answer1" placeholder="اكتب إجابتك">
+            <button onclick="checkAnswer(1)">تحقق</button>
+            <span id="correct1" style="display:none;">mache</span>
+        </div>
+        
+        <div class="card">
+            <p class="question">2. تصريف "sein" لـ "du" في الماضي؟</p>
+            <input type="text" id="answer2" placeholder="اكتب إجابتك">
+            <button onclick="checkAnswer(2)">تحقق</button>
+            <span id="correct2" style="display:none;">warst</span>
+        </div>
+        
+        <div class="card">
+            <p class="question">3. تصريف "haben" لـ "er" في المضارع؟</p>
+            <input type="text" id="answer3" placeholder="اكتب إجابتك">
+            <button onclick="checkAnswer(3)">تحقق</button>
+            <span id="correct3" style="display:none;">hat</span>
+        </div>
+        
+        <div class="card">
+            <p class="question">4. تصريف "gehen" لـ "wir" في المستقبل؟</p>
+            <input type="text" id="answer4" placeholder="اكتب إجابتك">
+            <button onclick="checkAnswer(4)">تحقق</button>
+            <span id="correct4" style="display:none;">werden gehen</span>
+        </div>
+        
+        <div class="card">
+            <p class="question">5. تصريف "lesen" لـ "ich" في المضارع؟</p>
+            <input type="text" id="answer5" placeholder="اكتب إجابتك">
+            <button onclick="checkAnswer(5)">تحقق</button>
+            <span id="correct5" style="display:none;">lese</span>
+        </div>
+        
+        <div class="score" id="finalScore"></div>  <!-- عرض الدرجة الإجمالية -->
+    </div>
+</body>
+</html>
